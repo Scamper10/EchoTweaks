@@ -42,7 +42,12 @@ public class ModBlocks {
 			.strength(40.0F, 24.0F)
 	);
 
-
+	public static final Block INFESTED_SANDSTONE = register(
+		"infested_sandstone"
+		, InfestedSandstoneBlock.createBlockSettings()
+		, InfestedSandstoneBlock.createItemSettings()
+		, InfestedSandstoneBlock::new
+	);
 
 	public static void init() {
 		// Charcoal Block as fuel
