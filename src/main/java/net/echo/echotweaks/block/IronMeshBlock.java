@@ -44,6 +44,7 @@ public class IronMeshBlock extends Block implements Waterloggable {
 			.requiresTool()
 			.hardness(5)
 			.resistance(5)
+			.nonOpaque()
 			;
 	}
 	public IronMeshBlock(Settings settings) {
