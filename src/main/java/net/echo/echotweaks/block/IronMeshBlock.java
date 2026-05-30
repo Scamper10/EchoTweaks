@@ -4,6 +4,8 @@
 
 // behave like a cattle grid?
 
+// break if water flows above
+
 // readme
 
 package net.echo.echotweaks.block;
