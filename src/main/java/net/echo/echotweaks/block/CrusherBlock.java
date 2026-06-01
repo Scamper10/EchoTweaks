@@ -23,9 +23,9 @@ Example uses:
 		quick charge IV and V
 
 	Items:
-		gravel -> sand (? stone bottom ingredient, not consumed ?)
+		gravel -> sand
 		anvil repair
-? elytra + chestplate ?
+		2x same damageable → 1.5x max durability (= 3/4 of the sum) (removes decorative trims)
 */
 package net.echo.echotweaks.block;
 
