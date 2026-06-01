@@ -36,15 +36,22 @@ import org.jspecify.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.echo.echotweaks.block.ModBlocks.ItemSettingsHelper;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.state.StateManager;
+import net.minecraft.state.property.EnumProperty;
+import net.minecraft.state.property.Properties;
+import net.minecraft.state.property.Property;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 
 public class CrusherBlock extends BlockWithEntity {
 	public static final MapCodec<CrusherBlock> CODEC = createCodec(CrusherBlock::new);
+	public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
 
 	@Override
 	protected MapCodec<CrusherBlock> getCodec() {
@@ -56,6 +63,14 @@ public class CrusherBlock extends BlockWithEntity {
 	public static final Optional<Item.Settings> ITEM_SETTINGS = ItemSettingsHelper.DEFAULT_ITEM;
 	CrusherBlock(Settings settings) {
 		super(settings);
+		this.setDefaultState(getDefaultState()
+			.with(FACING, Direction.NORTH)
+		);
+	}
+
+	@Override
+	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+		builder.add(new Property[]{FACING}); // other properties here too
 	}
 
 	@Override
@@ -63,4 +78,8 @@ public class CrusherBlock extends BlockWithEntity {
 		return null;
 	}
 
+	public BlockState getPlacementState(ItemPlacementContext ctx) {
+		return this.getDefaultState()
+			.with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+	}
 }
