@@ -29,13 +29,18 @@ Example uses:
 */
 package net.echo.echotweaks.block;
 
+import java.util.Optional;
+
 import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import net.echo.echotweaks.block.ModBlocks.ItemSettingsHelper;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.util.math.BlockPos;
 
 public class CrusherBlock extends BlockWithEntity {
@@ -46,6 +51,9 @@ public class CrusherBlock extends BlockWithEntity {
 		return CODEC;
 	}
 
+	public static final String NAME = "crusher";
+	public static final Settings BLOCK_SETTINGS = Settings.create();
+	public static final Optional<Item.Settings> ITEM_SETTINGS = ItemSettingsHelper.DEFAULT_ITEM;
 	CrusherBlock(Settings settings) {
 		super(settings);
 	}

@@ -35,6 +35,11 @@ public class ModBlocks {
 			.requiresTool()
 			.strength(5.0F, 6.0F)
 	);
+	public static final Block CRUSHER = register(
+		CrusherBlock.NAME,
+		CrusherBlock.BLOCK_SETTINGS, CrusherBlock.ITEM_SETTINGS,
+		CrusherBlock::new
+	);
 	public static final Block FAKE_BEDROCK = registerBasic(
 		"fake_bedrock",
 		AbstractBlock.Settings.create()
