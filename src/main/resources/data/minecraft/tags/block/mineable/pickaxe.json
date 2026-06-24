@@ -4,5 +4,6 @@
 		"minecraft:beacon"
 		, "echotweaks:charcoal_block"
 		, "echotweaks:fake_bedrock"
+		, "echotweaks:crusher"
 	]
 }

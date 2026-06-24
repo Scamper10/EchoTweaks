@@ -51,7 +51,12 @@ public class CrusherBlock extends BlockWithEntity {
 	}
 
 	public static final String NAME = "crusher";
-	public static final Settings BLOCK_SETTINGS = Settings.create();
+
+	public static final Settings BLOCK_SETTINGS = Settings.create()
+		.requiresTool()
+		.hardness(11)
+		;
+
 	public static final Optional<Item.Settings> ITEM_SETTINGS = ItemSettingsHelper.DEFAULT_ITEM;
 	CrusherBlock(Settings settings) {
 		super(settings);
