@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.echo.echotweaks.block.ModBlocks.ItemSettingsHelper;
+import net.echo.echotweaks.block.entities.CrusherBlockEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
@@ -73,7 +74,7 @@ public class CrusherBlock extends BlockWithEntity {
 
 	@Override
 	public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
-		return null;
+		return new CrusherBlockEntity(pos, state);
 	}
 
 	public BlockState getPlacementState(ItemPlacementContext ctx) {

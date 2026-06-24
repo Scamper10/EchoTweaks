@@ -10,8 +10,16 @@ import net.minecraft.util.Identifier;
 
 import static net.echo.echotweaks.EchoTweaks.MOD_ID;
 
+import net.echo.echotweaks.block.ModBlocks;
+
 
 public class ModBlockEntities {
+
+	public static final BlockEntityType<CrusherBlockEntity> CRUSHER = register(
+		  "crusher"
+		, CrusherBlockEntity::new
+		, ModBlocks.CRUSHER
+	);
 
 	private static <T extends BlockEntity> BlockEntityType<T> register(
 		String name,
