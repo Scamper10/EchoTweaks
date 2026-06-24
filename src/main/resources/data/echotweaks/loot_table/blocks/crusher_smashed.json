@@ -1,0 +1,42 @@
+{
+	"type": "minecraft:block",
+	"pools": [{
+		"rolls": 1,
+		"entries": [{
+			"type": "minecraft:item",
+			"name": "minecraft:netherite_ingot",
+			"functions": [{
+				"function": "minecraft:set_count",
+				"count": 2
+			}]
+		}]
+	},{
+		"rolls": 1,
+		"entries": [{
+			"type": "minecraft:item",
+			"name": "minecraft:cobbled_deepslate",
+			"functions": [{
+				"function": "minecraft:set_count",
+				"count": {
+					"type": "minecraft:binomial",
+					"n": 4,
+					"p": 0.325
+				}
+			}]
+		}]
+	},{
+		"rolls": 1,
+		"entries": [{
+			"type": "minecraft:item",
+			"name": "minecraft:piston",
+			"functions": [{
+				"function": "minecraft:set_count",
+				"count": {
+					"type": "minecraft:binomial",
+					"n": 2,
+					"p": 0.025
+				}
+			}]
+		}]
+	}]
+}
