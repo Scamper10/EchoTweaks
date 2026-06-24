@@ -1,0 +1,26 @@
+{
+	"parent": "minecraft:story/root",
+	"criteria": {
+		"obtain_netherite_ingot": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [{
+					"items": "minecraft:netherite_ingot"
+				}]
+			}
+		},
+		"obtain_deepslate": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [{
+					"items": "minecraft:deepslate"
+				}]
+			}
+		}
+	},
+	"rewards": {
+		"recipes": [
+			"echotweaks:crusher"
+		]
+	}
+}

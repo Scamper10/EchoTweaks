@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		"DPD",
+		"i i",
+		"DPD"
+	],
+	"key": {
+		"D": "minecraft:deepslate",
+		"P": "minecraft:piston",
+		"i": "minecraft:netherite_ingot"
+	},
+	"result": {
+		"id": "echotweaks:crusher"
+	},
+	"category": "redstone"
+}

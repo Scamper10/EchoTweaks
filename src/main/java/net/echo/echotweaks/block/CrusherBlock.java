@@ -6,14 +6,6 @@ which allows you to combine items that you otherwise couldn't
 
 It needs redstone to activate, and makes a sound like a piston and a stonecutter
 
-Recipe:
-	DPD
-	i i
-	DPD
-D = deepslate
-P = piston
-i = netherite ingot
-
 Example uses:
 	Enchantments:
 		infinity + mending
