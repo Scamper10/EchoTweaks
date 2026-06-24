@@ -1,6 +1,7 @@
 package net.echo.echotweaks;
 
 import net.echo.echotweaks.block.ModBlocks;
+import net.echo.echotweaks.block.entities.ModBlockEntities;
 import net.echo.echotweaks.command.ModCommands;
 import net.echo.echotweaks.config.EchoConfig;
 import net.echo.echotweaks.criterion.ModCriteria;
@@ -28,6 +29,7 @@ public class EchoTweaks implements ModInitializer {
 
 		ModItems.init();
 		ModBlocks.init();
+		ModBlockEntities.init();
 		ModCommands.registerAll();
 		ModCriteria.init();
 		ModStats.init();
