@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=east": {
+			"model": "echotweaks:block/crusher",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "echotweaks:block/crusher"
+		},
+		"facing=south": {
+			"model": "echotweaks:block/crusher",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "echotweaks:block/crusher",
+			"y": 270
+		}
+	}
+}

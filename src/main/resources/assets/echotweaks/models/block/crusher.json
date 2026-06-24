@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "echotweaks:block/crusher/front",
+    "side": "echotweaks:block/crusher/side",
+    "top": "echotweaks:block/crusher/top"
+  }
+}
