@@ -25,7 +25,7 @@ Example uses:
 	Items:
 		gravel -> sand
 		anvil repair
-		2x same damageable → 1.5x max durability (= 3/4 of the sum) (removes decorative trims)
+		2x same damageable → max durability according to temp/dura.py (uses top decorative trim if conflict)
 */
 package net.echo.echotweaks.block;
 
