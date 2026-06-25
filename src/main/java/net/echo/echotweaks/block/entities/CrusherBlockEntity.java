@@ -1,11 +1,92 @@
 package net.echo.echotweaks.block.entities;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.util.math.BlockPos;
+import org.jspecify.annotations.Nullable;
 
-public class CrusherBlockEntity extends BlockEntity {
-	public CrusherBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlockEntities.CRUSHER, pos, state);
+import net.minecraft.block.BlockState;
+import net.minecraft.block.entity.LockableContainerBlockEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.SidedInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.screen.ScreenHandler;
+import net.minecraft.text.Text;
+import net.minecraft.util.collection.DefaultedList;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+
+public class CrusherBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
+	
+	private static final Text CONTAINER_NAME = Text.translatable("container.echotweaks.crusher");
+	private DefaultedList<ItemStack> inventory = DefaultedList.ofSize(size(), ItemStack.EMPTY);
+
+
+
+	public CrusherBlockEntity(BlockPos blockPos, BlockState blockState) {
+		super(ModBlockEntities.CRUSHER, blockPos, blockState);
+	}
+
+
+	@Override
+	public int size() {
+		return Slot.slotCount;
+	}
+
+
+	@Override
+	public boolean canExtract(int slot, ItemStack stack, Direction dir) {
+		return true;
+	}
+
+	@Override
+	public boolean canInsert(int slotIndex, ItemStack stack, @Nullable Direction dir) {
+		return slotIndex != Slot.OUTPUT.index;
+	}
+	
+
+	@Override
+	public int[] getAvailableSlots(Direction fromSide) {
+		if(fromSide == Direction.DOWN) {
+			return new int[]{ Slot.OUTPUT.index };
+		} else {
+			return new int[]{ Slot.TOP.index, Slot.BOTTOM.index };
+		}
+	}
+
+
+	@Override
+	protected Text getContainerName() {
+		return CONTAINER_NAME;
+	}
+
+
+	@Override
+	protected DefaultedList<ItemStack> getHeldStacks() {
+		return inventory;
+	}
+
+	@Override
+	protected void setHeldStacks(DefaultedList<ItemStack> inventory) {
+		this.inventory = inventory;
+	}
+	
+
+	@Override
+	protected ScreenHandler createScreenHandler(int syncId, PlayerInventory playerInventory) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'createScreenHandler'");
+	}
+
+
+	private static enum Slot {
+		  TOP(0)
+		, BOTTOM(1)
+		, OUTPUT(2)
+		;
+
+		private final int index;
+		Slot(int index) {
+			this.index = index;
+		}
+
+		public static final int slotCount = values().length;
 	}
 }
