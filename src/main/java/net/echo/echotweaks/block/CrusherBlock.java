@@ -64,7 +64,7 @@ public class CrusherBlock extends BlockWithEntity {
 		;
 
 	public static final Optional<Item.Settings> ITEM_SETTINGS = ItemSettingsHelper.DEFAULT_ITEM;
-	CrusherBlock(Settings settings) {
+	protected CrusherBlock(Settings settings) {
 		super(settings);
 		this.setDefaultState(getDefaultState()
 			.with(FACING, Direction.NORTH)
