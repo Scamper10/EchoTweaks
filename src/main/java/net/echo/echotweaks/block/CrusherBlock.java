@@ -46,11 +46,14 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
+import net.minecraft.world.block.WireOrientation;
 
 public class CrusherBlock extends BlockWithEntity {
 	public static final MapCodec<CrusherBlock> CODEC = createCodec(CrusherBlock::new);
 	public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
 	public static final BooleanProperty TRIGGERED = Properties.TRIGGERED;
+
+	private static final int DELAY_TICKS = 4;
 
 	@Override
 	protected MapCodec<CrusherBlock> getCodec() {
@@ -92,6 +95,24 @@ public class CrusherBlock extends BlockWithEntity {
 			//TODO player.incrementStat(ModStats...)
 		}
 		return ActionResult.SUCCESS;
+	}
+
+
+	@Override
+	protected void neighborUpdate(
+		  BlockState state
+		, World world, BlockPos pos
+		, Block source, @Nullable WireOrientation wireOrientation
+		, boolean notify
+	) {
+		boolean hasRedstone = world.isReceivingRedstonePower(pos);
+		boolean isTriggered = state.get(TRIGGERED);
+		if(hasRedstone && !isTriggered) {
+			world.scheduleBlockTick(pos, this, DELAY_TICKS);
+			world.setBlockState(pos, state.with(TRIGGERED, true), Block.NOTIFY_LISTENERS);
+		} else if(!hasRedstone && isTriggered) {
+			world.setBlockState(pos, state.with(TRIGGERED, false), Block.NOTIFY_LISTENERS);
+		}
 	}
 
 
