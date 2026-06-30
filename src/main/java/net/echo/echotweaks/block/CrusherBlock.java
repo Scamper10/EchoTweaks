@@ -37,6 +37,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
+import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
@@ -49,6 +50,7 @@ import net.minecraft.world.World;
 public class CrusherBlock extends BlockWithEntity {
 	public static final MapCodec<CrusherBlock> CODEC = createCodec(CrusherBlock::new);
 	public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
+	public static final BooleanProperty TRIGGERED = Properties.TRIGGERED;
 
 	@Override
 	protected MapCodec<CrusherBlock> getCodec() {
@@ -68,12 +70,13 @@ public class CrusherBlock extends BlockWithEntity {
 		super(settings);
 		this.setDefaultState(getDefaultState()
 			.with(FACING, Direction.NORTH)
+			.with(TRIGGERED, false)
 		);
 	}
 
 	@Override
 	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-		builder.add(new Property[]{FACING}); // other properties here too
+		builder.add(new Property[]{FACING, TRIGGERED});
 	}
 
 	@Override
