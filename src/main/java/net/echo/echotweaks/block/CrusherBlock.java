@@ -33,14 +33,18 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.world.World;
 
 public class CrusherBlock extends BlockWithEntity {
 	public static final MapCodec<CrusherBlock> CODEC = createCodec(CrusherBlock::new);
@@ -76,6 +80,17 @@ public class CrusherBlock extends BlockWithEntity {
 	public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
 		return new CrusherBlockEntity(pos, state);
 	}
+
+
+	@Override
+	protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+		if(!world.isClient() && world.getBlockEntity(pos) instanceof CrusherBlockEntity blockEntity) {
+			player.openHandledScreen(blockEntity);
+			//TODO player.incrementStat(ModStats...)
+		}
+		return ActionResult.SUCCESS;
+	}
+
 
 	public BlockState getPlacementState(ItemPlacementContext ctx) {
 		return this.getDefaultState()

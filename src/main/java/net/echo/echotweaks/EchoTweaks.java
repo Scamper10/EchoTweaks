@@ -7,6 +7,7 @@ import net.echo.echotweaks.config.EchoConfig;
 import net.echo.echotweaks.criterion.ModCriteria;
 import net.echo.echotweaks.item.ModItems;
 import net.echo.echotweaks.loot.LootTableModifications;
+import net.echo.echotweaks.screenHandler.ModScreenHandlerTypes;
 import net.echo.echotweaks.statistic.ModStats;
 import net.fabricmc.api.ModInitializer;
 
@@ -30,6 +31,7 @@ public class EchoTweaks implements ModInitializer {
 		ModItems.init();
 		ModBlocks.init();
 		ModBlockEntities.init();
+		ModScreenHandlerTypes.init();
 		ModCommands.registerAll();
 		ModCriteria.init();
 		ModStats.init();

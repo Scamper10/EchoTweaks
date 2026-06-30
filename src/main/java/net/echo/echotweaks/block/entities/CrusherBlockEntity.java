@@ -2,6 +2,7 @@ package net.echo.echotweaks.block.entities;
 
 import org.jspecify.annotations.Nullable;
 
+import net.echo.echotweaks.screenHandler.CrusherScreenHandler;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -17,6 +18,13 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
 public class CrusherBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
+	private static final int[] INPUT_SLOT_INDICES = new int[]{
+		  CrusherScreenHandler.TOP_SLOT_INDEX
+		, CrusherScreenHandler.BOTTOM_SLOT_INDEX
+	};
+	private static final int[] OUTPUT_SLOT_INDICES = new int[]{
+		  CrusherScreenHandler.OUTPUT_SLOT_INDEX
+	};
 	
 	private static final Text CONTAINER_NAME = Text.translatable("container.echotweaks.crusher");
 	private DefaultedList<ItemStack> inventory = createEmptyInventory();
@@ -47,7 +55,7 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	@Override
 	public int size() {
-		return Slot.slotCount;
+		return CrusherScreenHandler.SLOT_COUNT;
 	}
 
 
@@ -58,17 +66,15 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	@Override
 	public boolean canInsert(int slotIndex, ItemStack stack, @Nullable Direction dir) {
-		return slotIndex != Slot.OUTPUT.index;
+		return slotIndex != CrusherScreenHandler.OUTPUT_SLOT_INDEX;
 	}
-	
+
 
 	@Override
 	public int[] getAvailableSlots(Direction fromSide) {
-		if(fromSide == Direction.DOWN) {
-			return new int[]{ Slot.OUTPUT.index };
-		} else {
-			return new int[]{ Slot.TOP.index, Slot.BOTTOM.index };
-		}
+		return fromSide == Direction.DOWN ?
+			  OUTPUT_SLOT_INDICES
+			: INPUT_SLOT_INDICES;
 	}
 
 
@@ -91,22 +97,6 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	@Override
 	protected ScreenHandler createScreenHandler(int syncId, PlayerInventory playerInventory) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'createScreenHandler'");
-	}
-
-
-	private static enum Slot {
-		  TOP(0)
-		, BOTTOM(1)
-		, OUTPUT(2)
-		;
-
-		private final int index;
-		Slot(int index) {
-			this.index = index;
-		}
-
-		public static final int slotCount = values().length;
+		return new CrusherScreenHandler(syncId, playerInventory, this);
 	}
 }
