@@ -19,6 +19,8 @@ public class CrusherScreen extends HandledScreen<CrusherScreenHandler> {
 		super(handler, playerInventory, title);
 		backgroundHeight = TEXTURE_HEIGHT;
 		playerInventoryTitleY = 84;
+		
+		titleX = (backgroundWidth - textRenderer.getWidth(title)) / 2;
 	}
 
 	@Override
