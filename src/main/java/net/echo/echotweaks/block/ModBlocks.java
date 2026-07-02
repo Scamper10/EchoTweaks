@@ -84,6 +84,7 @@ public class ModBlocks {
 	private static void registerInventoryEntries() {
 		registerInventoryEntry(CHARCOAL_BLOCK, ItemGroups.BUILDING_BLOCKS, Items.COAL_BLOCK);
 		registerInventoryEntry(FAKE_BEDROCK, ItemGroups.BUILDING_BLOCKS, Items.POLISHED_BLACKSTONE_BRICK_WALL);
+		registerInventoryEntry(CRUSHER, ItemGroups.FUNCTIONAL, Items.BLAST_FURNACE);
 	}
 	private static void registerInventoryEntry(Block modBlock, RegistryKey<ItemGroup> group, Item addAfterItem) {
 		ItemGroupEvents.modifyEntriesEvent(group)
