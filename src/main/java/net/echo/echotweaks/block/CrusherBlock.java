@@ -108,11 +108,19 @@ public class CrusherBlock extends BlockWithEntity {
 		boolean hasRedstone = world.isReceivingRedstonePower(pos);
 		boolean isTriggered = state.get(TRIGGERED);
 		if(hasRedstone && !isTriggered) {
-			world.scheduleBlockTick(pos, this, DELAY_TICKS);
-			world.setBlockState(pos, state.with(TRIGGERED, true), Block.NOTIFY_LISTENERS);
+			trigger(world, pos, state);
 		} else if(!hasRedstone && isTriggered) {
-			world.setBlockState(pos, state.with(TRIGGERED, false), Block.NOTIFY_LISTENERS);
+			untrigger(world, pos, state);
 		}
+	}
+
+	protected void trigger(World world, BlockPos pos, BlockState state) {
+		world.scheduleBlockTick(pos, this, DELAY_TICKS);
+		world.setBlockState(pos, state.with(TRIGGERED, true), Block.NOTIFY_LISTENERS);
+	}
+
+	protected void untrigger(World world, BlockPos pos, BlockState state) {
+		world.setBlockState(pos, state.with(TRIGGERED, false), Block.NOTIFY_LISTENERS);
 	}
 
 
