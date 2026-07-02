@@ -29,6 +29,7 @@ import com.mojang.serialization.MapCodec;
 
 import net.echo.echotweaks.block.ModBlocks.ItemSettingsHelper;
 import net.echo.echotweaks.block.entities.CrusherBlockEntity;
+import net.echo.echotweaks.block.entities.ModBlockEntities;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
@@ -36,6 +37,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.EnumProperty;
@@ -45,6 +47,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import net.minecraft.world.block.WireOrientation;
 
@@ -121,6 +124,14 @@ public class CrusherBlock extends BlockWithEntity {
 
 	protected void untrigger(World world, BlockPos pos, BlockState state) {
 		world.setBlockState(pos, state.with(TRIGGERED, false), Block.NOTIFY_LISTENERS);
+	}
+
+	@Override
+	protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+		Optional<CrusherBlockEntity> blockEntity = world.getBlockEntity(pos, ModBlockEntities.CRUSHER);
+		if(blockEntity.isEmpty())
+			return;
+		blockEntity.get().attemptCrush(random);
 	}
 
 
