@@ -26,13 +26,17 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 	private static final Text CONTAINER_NAME = Text.translatable("container.echotweaks.crusher");
 
 
-	private static final int[] INPUT_SLOT_INDICES = new int[]{
-		  CrusherScreenHandler.TOP_SLOT_INDEX
-		, CrusherScreenHandler.BOTTOM_SLOT_INDEX
-	};
-	private static final int[] OUTPUT_SLOT_INDICES = new int[]{
-		  CrusherScreenHandler.OUTPUT_SLOT_INDEX
-	};
+	public static final int
+		  SLOT_COUNT = 3
+		, TOP_SLOT_INDEX    = 0
+		, BOTTOM_SLOT_INDEX = 1
+		, OUTPUT_SLOT_INDEX = 2
+		;
+
+	private static final int[]
+		  INPUT_SLOT_INDICES = new int[]{ TOP_SLOT_INDEX, BOTTOM_SLOT_INDEX }
+		, OUTPUT_SLOT_INDICES = new int[]{ OUTPUT_SLOT_INDEX }
+		;
 	
 
 	private DefaultedList<ItemStack> inventory = createEmptyInventory();
@@ -44,9 +48,9 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	public void attemptCrush(Random random) {
 		LOGGER.log("Attempting crush");
-		ItemStack topStack = inventory.get(CrusherScreenHandler.TOP_SLOT_INDEX);
-		ItemStack bottomStack = inventory.get(CrusherScreenHandler.BOTTOM_SLOT_INDEX);
-		ItemStack previousOutputStack = inventory.get(CrusherScreenHandler.OUTPUT_SLOT_INDEX);
+		ItemStack topStack = inventory.get(TOP_SLOT_INDEX);
+		ItemStack bottomStack = inventory.get(BOTTOM_SLOT_INDEX);
+		ItemStack previousOutputStack = inventory.get(OUTPUT_SLOT_INDEX);
 		if(cannotCrush(topStack, bottomStack, previousOutputStack)) {
 			fail(topStack, bottomStack, previousOutputStack, random);
 			return;
@@ -87,7 +91,7 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 		int sandCount = random.nextInt(damagedItemCount + 1);
 
 		if(previousOutput.isEmpty()) {
-			setStack(CrusherScreenHandler.OUTPUT_SLOT_INDEX, new ItemStack(Items.SAND, sandCount));
+			setStack(OUTPUT_SLOT_INDEX, new ItemStack(Items.SAND, sandCount));
 		} else if(previousOutput.isOf(Items.SAND)) {
 			previousOutput.increment(sandCount);
 			previousOutput.capCount(previousOutput.getMaxCount());
@@ -128,7 +132,7 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	@Override
 	public int size() {
-		return CrusherScreenHandler.SLOT_COUNT;
+		return SLOT_COUNT;
 	}
 
 
@@ -139,7 +143,7 @@ public class CrusherBlockEntity extends LockableContainerBlockEntity implements 
 
 	@Override
 	public boolean canInsert(int slotIndex, ItemStack stack, @Nullable Direction dir) {
-		return slotIndex != CrusherScreenHandler.OUTPUT_SLOT_INDEX;
+		return slotIndex != OUTPUT_SLOT_INDEX;
 	}
 
 

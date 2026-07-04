@@ -1,5 +1,6 @@
 package net.echo.echotweaks.screenHandler;
 
+import net.echo.echotweaks.block.entities.CrusherBlockEntity;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.entity.player.PlayerEntity;
@@ -23,31 +24,24 @@ public class CrusherScreenHandler extends ScreenHandler {
 		, OUTPUT_SLOT_Y = 42
 		;
 
-	public static final int
-		  SLOT_COUNT = 3
-		, TOP_SLOT_INDEX    = 0
-		, BOTTOM_SLOT_INDEX = 1
-		, OUTPUT_SLOT_INDEX = 2
-		;
-
 	public final Inventory inventory;
 	
 	@Environment(EnvType.CLIENT)
 	public CrusherScreenHandler(int syncId, PlayerInventory playerInventory) {
-		this(syncId, playerInventory, new SimpleInventory(SLOT_COUNT));
+		this(syncId, playerInventory, new SimpleInventory(CrusherBlockEntity.SLOT_COUNT));
 	}
 
 	public CrusherScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory) {
 		super(ModScreenHandlerTypes.CRUSHER, syncId);
 
-		checkSize(inventory, SLOT_COUNT);
+		checkSize(inventory, CrusherBlockEntity.SLOT_COUNT);
 
 		this.inventory = inventory;
 		inventory.onOpen(playerInventory.player);
 
-		addSlot(new Slot(inventory, TOP_SLOT_INDEX, TOP_SLOT_X, TOP_SLOT_Y));
-		addSlot(new Slot(inventory, BOTTOM_SLOT_INDEX, BOTTOM_SLOT_X, BOTTOM_SLOT_Y));
-		addSlot(new Slot(inventory, OUTPUT_SLOT_INDEX, OUTPUT_SLOT_X, OUTPUT_SLOT_Y));
+		addSlot(new Slot(inventory, CrusherBlockEntity.TOP_SLOT_INDEX, TOP_SLOT_X, TOP_SLOT_Y));
+		addSlot(new Slot(inventory, CrusherBlockEntity.BOTTOM_SLOT_INDEX, BOTTOM_SLOT_X, BOTTOM_SLOT_Y));
+		addSlot(new Slot(inventory, CrusherBlockEntity.OUTPUT_SLOT_INDEX, OUTPUT_SLOT_X, OUTPUT_SLOT_Y));
 
 		addPlayerSlots(playerInventory, INVENTORY_X, INVENTORY_Y);
 	}
