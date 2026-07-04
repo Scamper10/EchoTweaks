@@ -32,4 +32,10 @@ public class CrusherScreen extends HandledScreen<CrusherScreenHandler> {
 			, backgroundWidth, backgroundHeight, 256, 256
 		);
 	}
+
+	@Override
+	public void render(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
+		super.render(context, mouseX, mouseY, deltaTicks);
+		drawMouseoverTooltip(context, mouseX, mouseY);
+	}
 }
