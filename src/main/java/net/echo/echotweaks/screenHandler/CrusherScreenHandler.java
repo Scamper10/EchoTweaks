@@ -41,7 +41,12 @@ public class CrusherScreenHandler extends ScreenHandler {
 
 		addSlot(new Slot(inventory, CrusherBlockEntity.TOP_SLOT_INDEX, TOP_SLOT_X, TOP_SLOT_Y));
 		addSlot(new Slot(inventory, CrusherBlockEntity.BOTTOM_SLOT_INDEX, BOTTOM_SLOT_X, BOTTOM_SLOT_Y));
-		addSlot(new Slot(inventory, CrusherBlockEntity.OUTPUT_SLOT_INDEX, OUTPUT_SLOT_X, OUTPUT_SLOT_Y));
+
+		addSlot(new Slot(inventory, CrusherBlockEntity.OUTPUT_SLOT_INDEX, OUTPUT_SLOT_X, OUTPUT_SLOT_Y) {
+			public boolean canInsert(ItemStack stack) {
+				return false;
+			}
+		});
 
 		addPlayerSlots(playerInventory, INVENTORY_X, INVENTORY_Y);
 	}
