@@ -32,9 +32,4 @@ public class CrusherScreen extends HandledScreen<CrusherScreenHandler> {
 			, backgroundWidth, backgroundHeight, 256, 256
 		);
 	}
-
-	@Override
-	protected void init() {
-		super.init();
-	}
 }
