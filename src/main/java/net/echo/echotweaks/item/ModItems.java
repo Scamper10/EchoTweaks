@@ -48,6 +48,12 @@ public class ModItems {
 		BigStickItem::new
 	);
 
+	public static final Item CHORUS_SNAP = register(
+		"chorus_snap", 
+		ChorusSnapItem.createSettings(),
+		ChorusSnapItem::new
+	);
+
 	public static final Item WRENCH = ModItems.register(
 		"wrench",
 		COSMETIC_SETTINGS

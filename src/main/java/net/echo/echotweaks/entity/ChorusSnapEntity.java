@@ -1,5 +1,6 @@
 package net.echo.echotweaks.entity;
 
+import net.echo.echotweaks.item.ModItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
 import net.minecraft.item.Item;
@@ -17,8 +18,7 @@ public class ChorusSnapEntity extends ThrownItemEntity {
 
 	@Override
 	protected Item getDefaultItem() {
-		// TODO Create item
-		return null;
+		return ModItems.CHORUS_SNAP;
 	}
 
 }
