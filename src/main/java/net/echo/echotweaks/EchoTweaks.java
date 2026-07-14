@@ -4,6 +4,7 @@ import net.echo.echotweaks.block.ModBlocks;
 import net.echo.echotweaks.command.ModCommands;
 import net.echo.echotweaks.config.EchoConfig;
 import net.echo.echotweaks.criterion.ModCriteria;
+import net.echo.echotweaks.entity.ModEntityTypes;
 import net.echo.echotweaks.item.ModItems;
 import net.echo.echotweaks.loot.LootTableModifications;
 import net.echo.echotweaks.statistic.ModStats;
@@ -30,6 +31,7 @@ public class EchoTweaks implements ModInitializer {
 		ModBlocks.init();
 		ModCommands.registerAll();
 		ModCriteria.init();
+		ModEntityTypes.init();
 		ModStats.init();
 		LootTableModifications.apply();
 
