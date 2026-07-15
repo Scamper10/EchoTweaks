@@ -4,6 +4,7 @@ import net.echo.echotweaks.item.ModItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public class ChorusSnapEntity extends ThrownItemEntity {
@@ -14,6 +15,10 @@ public class ChorusSnapEntity extends ThrownItemEntity {
 
 	public ChorusSnapEntity(EntityType<? extends ChorusSnapEntity> entityType, World world) {
 		super(entityType, world);
+	}
+
+	public ChorusSnapEntity(World world, double x, double y, double z, ItemStack stack) {
+		super(ModEntityTypes.CHORUS_SNAP, x, y, z, world, stack);
 	}
 
 	@Override
